@@ -7,6 +7,7 @@ import ArticleCard from '@/components/home/ArticleCard'
 import LiveScrollSidebar from '@/components/home/LiveScrollSidebar'
 import HomeVideoSection from '@/components/home/HomeSections'
 import LearningGateway from '@/components/home/LearningGateway'
+import DailyQuestionStrip from '@/components/home/DailyQuestionStrip'
 import TopicCardGrid, { plural } from '@/components/topics/TopicCardGrid'
 import { cookies } from 'next/headers'
 import { getBaseUrl } from '@/lib/baseUrl'
@@ -656,6 +657,9 @@ export default async function HomePage() {
           slides={heroItems}
           topics={topics}
         />
+
+        {/* QUESTION OF THE DAY (shown only when today's question exists) */}
+        <DailyQuestionStrip />
 
         {/* EXISTING MARQUEE */}
         {liveArticles.length > 0 && (

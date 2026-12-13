@@ -248,3 +248,19 @@ model Material {
 
   @@index([isPublished, topicId])
 }
+
+// One question per day. Today's question is free for everyone;
+// earlier days are for Join Family members only.
+model DailyQuestion {
+  id                   String   @id @default(auto()) @map("_id") @db.ObjectId
+  date                 String   // YYYY-MM-DD, India time
+  question             String
+  options              String[]
+  correctIndex         Int
+  explanation          String?
+  explanationVideoKey  String?
+  explanationVideoName String?
+  isPublished          Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}

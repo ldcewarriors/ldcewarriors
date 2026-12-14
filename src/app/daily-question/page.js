@@ -82,8 +82,10 @@ function DailyQuestionInner() {
       .then(({ status, data }) => {
         if (cancelled) return
         if (status === 403) {
+          // Not a family member: go straight to Join Family
           setLocked(true)
           setQuestion(null)
+          router.replace('/join-family')
         } else if (!data.success) {
           throw new Error(data.error)
         } else {
@@ -94,7 +96,7 @@ function DailyQuestionInner() {
       .finally(() => !cancelled && setLoading(false))
 
     return () => { cancelled = true }
-  }, [overview, selectedId])
+  }, [overview, selectedId, router])
 
   const submit = useCallback(async (answer) => {
     if (!question || submittedRef.current) return
@@ -143,8 +145,8 @@ function DailyQuestionInner() {
   }
 
   function openPrevious(item) {
+    // Previous questions are for family members only; everyone else goes to Join Family
     if (item.locked) {
-      toast('Join our family to open previous questions', { icon: '⭐' })
       router.push('/join-family')
       return
     }

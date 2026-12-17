@@ -18,7 +18,7 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }) {
-  const telegramURL = 'https://t.me/ldcewarriors'
+  const whatsappGroupURL = 'https://chat.whatsapp.com/LjeYIeJYdmE9nWU51wMA2n'
 
   return (
     <html lang="en" data-scroll-behavior="smooth">
@@ -31,8 +31,8 @@ export default function RootLayout({ children }) {
         />
 
         <style>{`
-          /* Telegram Floating Button Styles */
-          .telegram-float {
+          /* WhatsApp Group Floating Button Styles */
+          .whatsapp-float {
             position: fixed;
             bottom: 28px;
             right: 24px;
@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
             gap: 10px;
           }
 
-          .telegram-tooltip {
+          .whatsapp-tooltip {
             background: #1B2A4A;
             color: #FFFFFF;
             font-family: 'DM Sans', sans-serif;
@@ -63,22 +63,22 @@ export default function RootLayout({ children }) {
             gap: 6px;
           }
 
-          .telegram-float:hover .telegram-tooltip {
+          .whatsapp-float:hover .whatsapp-tooltip {
             opacity: 1;
             transform: translateX(0px);
           }
 
-          .telegram-btn {
+          .whatsapp-btn {
             width: 58px;
             height: 58px;
-            background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+            background: linear-gradient(135deg, #25D366 0%, #128C4A 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
             box-shadow:
-              0 6px 24px rgba(34, 158, 217, 0.45),
+              0 6px 24px rgba(37, 211, 102, 0.45),
               0 2px 8px rgba(0, 0, 0, 0.12);
             transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
@@ -86,50 +86,48 @@ export default function RootLayout({ children }) {
             border: 2px solid rgba(255, 255, 255, 0.2);
           }
 
-          .telegram-btn:hover {
+          .whatsapp-btn:hover {
             transform: scale(1.12) translateY(-3px);
             box-shadow:
-              0 12px 32px rgba(34, 158, 217, 0.55),
+              0 12px 32px rgba(37, 211, 102, 0.55),
               0 4px 12px rgba(0, 0, 0, 0.15);
           }
 
-          .telegram-btn:active {
+          .whatsapp-btn:active {
             transform: scale(0.96);
           }
 
-          .telegram-btn svg {
+          .whatsapp-btn svg {
             width: 30px;
             height: 30px;
             fill: #ffffff;
             transition: transform 0.3s ease;
-            margin-right: 2px;
-            margin-top: -1px;
           }
 
-          .telegram-btn:hover svg {
+          .whatsapp-btn:hover svg {
             transform: rotate(-10deg) scale(1.08);
           }
 
           /* Pulse Ring Animation */
-          .telegram-btn::before {
+          .whatsapp-btn::before {
             content: '';
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: rgba(34, 158, 217, 0.4);
-            animation: telegram-pulse 2.2s ease-out infinite;
+            background: rgba(37, 211, 102, 0.4);
+            animation: whatsapp-pulse 2.2s ease-out infinite;
           }
 
-          .telegram-btn::after {
+          .whatsapp-btn::after {
             content: '';
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: rgba(34, 158, 217, 0.2);
-            animation: telegram-pulse 2.2s ease-out infinite 0.7s;
+            background: rgba(37, 211, 102, 0.2);
+            animation: whatsapp-pulse 2.2s ease-out infinite 0.7s;
           }
 
-          @keyframes telegram-pulse {
+          @keyframes whatsapp-pulse {
             0% {
               transform: scale(1);
               opacity: 0.8;
@@ -146,39 +144,39 @@ export default function RootLayout({ children }) {
 
           /* Responsive Adjustments */
           @media (max-width: 768px) {
-            .telegram-float {
+            .whatsapp-float {
               bottom: 20px;
               right: 16px;
             }
 
-            .telegram-btn {
+            .whatsapp-btn {
               width: 52px;
               height: 52px;
             }
 
-            .telegram-btn svg {
+            .whatsapp-btn svg {
               width: 26px;
               height: 26px;
             }
 
-            .telegram-tooltip {
+            .whatsapp-tooltip {
               font-size: 12px;
               padding: 6px 12px;
             }
           }
 
           @media (max-width: 480px) {
-            .telegram-float {
+            .whatsapp-float {
               bottom: 16px;
               right: 14px;
             }
 
-            .telegram-btn {
+            .whatsapp-btn {
               width: 48px;
               height: 48px;
             }
 
-            .telegram-btn svg {
+            .whatsapp-btn svg {
               width: 24px;
               height: 24px;
             }
@@ -186,12 +184,12 @@ export default function RootLayout({ children }) {
 
           /* Reduce motion for accessibility */
           @media (prefers-reduced-motion: reduce) {
-            .telegram-btn::before,
-            .telegram-btn::after {
+            .whatsapp-btn::before,
+            .whatsapp-btn::after {
               animation: none;
             }
 
-            .telegram-btn {
+            .whatsapp-btn {
               transition: none;
             }
           }
@@ -287,24 +285,24 @@ export default function RootLayout({ children }) {
         />
 
         {/* ========================================= */}
-        {/* TELEGRAM FLOATING BUTTON */}
+        {/* WHATSAPP GROUP FLOATING BUTTON */}
         {/* ========================================= */}
 
-        <div className="telegram-float">
-          <span className="telegram-tooltip">
-            <span style={{ color: '#E8A838' }}>⚡</span> Join Telegram Group
+        <div className="whatsapp-float">
+          <span className="whatsapp-tooltip">
+            <span style={{ color: '#E8A838' }}>⚡</span> Join WhatsApp Group
           </span>
 
           <a
-            href={telegramURL}
+            href={whatsappGroupURL}
             target="_blank"
             rel="noopener noreferrer"
-            className="telegram-btn"
-            aria-label="Join our Telegram group - LDCE Warriors"
-            title="Join Telegram Group"
+            className="whatsapp-btn"
+            aria-label="Join our WhatsApp group - LDCE Warriors"
+            title="Join WhatsApp Group"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.535-.194 1.006.128.828.942z"/>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.9 4.9-10.6 10.9-10.6S26.9 9.9 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/>
             </svg>
           </a>
         </div>

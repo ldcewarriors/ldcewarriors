@@ -2,6 +2,7 @@
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
 import Script from 'next/script'
+import JoinFamilyPopup from '@/components/join/JoinFamilyPopup'
 
 export const metadata = {
   title: 'LDCE Warriors — Limited Departmental Competitive Examinations',
@@ -313,6 +314,9 @@ export default function RootLayout({ children }) {
         {/* ========================================= */}
 
         {children}
+
+        {/* Join Our Family popup (opens from any Join Family link) */}
+        <JoinFamilyPopup />
       </body>
     </html>
   )

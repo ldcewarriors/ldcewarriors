@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import toast from 'react-hot-toast'
+import { openJoinFamily } from '@/lib/joinFamily'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 
@@ -85,7 +86,7 @@ function DailyQuestionInner() {
           // Not a family member: go straight to Join Family
           setLocked(true)
           setQuestion(null)
-          router.replace('/join-family')
+          openJoinFamily()
         } else if (!data.success) {
           throw new Error(data.error)
         } else {
@@ -96,7 +97,7 @@ function DailyQuestionInner() {
       .finally(() => !cancelled && setLoading(false))
 
     return () => { cancelled = true }
-  }, [overview, selectedId, router])
+  }, [overview, selectedId])
 
   const submit = useCallback(async (answer) => {
     if (!question || submittedRef.current) return
@@ -147,7 +148,7 @@ function DailyQuestionInner() {
   function openPrevious(item) {
     // Previous questions are for family members only; everyone else goes to Join Family
     if (item.locked) {
-      router.push('/join-family')
+      openJoinFamily()
       return
     }
     router.push(`/daily-question?id=${item.id}`)

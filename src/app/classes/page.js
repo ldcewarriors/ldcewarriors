@@ -8,6 +8,7 @@ import VideoPlayerModal from '@/components/ui/VideoPlayerModal'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import toast from 'react-hot-toast'
+import { openJoinFamily } from '@/lib/joinFamily'
 
 const tk = {
   navy: '#1B2A4A', navyLight: '#243656', navyDark: '#12203A',
@@ -579,7 +580,7 @@ function ClassesPageInner() {
 
   function handleSubscribeClick() {
     toast('Join our family to unlock video playback!', { icon: '⭐', duration: 3000 })
-    router.push('/join-family')
+    openJoinFamily()
   }
 
   /* Single-Invocation API Dispatcher */
